@@ -1,82 +1,115 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html, body {
-  min-height: 100%;
-  font-family: var(--font-sans);
-  color: var(--ink-primary);
-  background-color: var(--stage-bg);
-  background-image:
-    radial-gradient(circle at 50% 28%, rgba(107, 124, 234, 0.12), transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(76, 57, 224, 0.07), transparent 40%),
-    linear-gradient(120deg, rgba(255,255,255,0.6) 0%, rgba(244,245,248,0.8) 100%);
-  -webkit-font-smoothing: antialiased;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--stage-bg);
+  min-height: 100vh;
+  width: 100%;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
-
-.hex-stage {
+#bgCanvas {
   position: fixed;
   inset: 0;
-  pointer-events: none;
+  width: 100vw;
+  height: 100vh;
   z-index: 0;
-  opacity: 0.45;
-  background-image: url("data:image/svg+xml,%3Csvg width='56' height='98' viewBox='0 0 56 98' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%236B7CEA' stroke-opacity='0.14' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 56px 98px;
+  pointer-events: none;
 }
-
-.container {
+.full-page {
   position: relative;
-  z-index: 1;
-  width: min(1180px, 92%);
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
+  padding: 104px clamp(16px, 3vw, 40px) 48px;
 }
-
-.glass-card {
-  background: var(--surface-glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--border-glass);
-  box-shadow: var(--shadow-soft);
+.glass-3d {
+  background: var(--glass);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-3d);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-
-.page-main {
-  position: relative;
-  z-index: 1;
-  padding: 112px 0 80px;
+.glass-3d:hover {
+  transform: translateY(-4px) rotateX(1deg);
+  box-shadow: 0 32px 70px -20px rgba(76, 57, 224, 0.2);
 }
-
-.section-badge {
-  display: inline-flex;
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-glass-strong);
-  border: 1px solid var(--border-subtle);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-violet);
-  letter-spacing: 0.02em;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #161A2E 0%, #05060B 72%);
+  color: #FFFFFF;
+  transition: opacity 0.65s ease, transform 0.65s ease, visibility 0.65s;
 }
-
-.dot-live {
-  width: 8px;
-  height: 8px;
+.intro-overlay.hidden {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+.intro-tagline {
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(90deg, #FFFFFF, #9AA8FF, #34D399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 12px;
+  text-align: center;
+}
+.sky-companion {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  background: var(--accent-emerald);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+  z-index: 200;
+  cursor: pointer;
+  background: radial-gradient(circle at 30% 28%, #FFFFFF, #E5E9FA 62%, #BFC9F2);
+  border: 2.5px solid var(--violet);
+  box-shadow: 0 18px 40px -8px rgba(76, 57, 224, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1), border-color 0.3s;
 }
-
-h1, h2, h3 {
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+.sky-companion:hover { transform: scale(1.12) translateY(-4px); }
+.sky-companion .mini-visor {
+  width: 38px; height: 20px; border-radius: 10px;
+  background: #060812;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
 }
-
-.muted {
-  color: var(--ink-secondary);
-  line-height: 1.6;
+.sky-companion .mini-eye {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #6B7CEA;
+  animation: blink 3.6s infinite;
 }
+@keyframes blink { 0%,92%,100%{transform:scaleY(1);} 95%{transform:scaleY(0.15);} }
+.tagline-grad {
+  background: linear-gradient(120deg, var(--ink) 0%, var(--violet) 52%, var(--emerald) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.pill-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: var(--radius-pill);
+  background: var(--glass-strong); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 700; color: var(--violet);
+}
+.dot-live {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+}
+.muted { color: var(--muted); line-height: 1.55; }
