@@ -1,18 +1,19 @@
 :root {
-  --stage-bg: #030A0D;
-  --stage-bg-2: #062124;
-  --surface-glass: rgba(8, 20, 24, 0.72);
-  --surface-glass-strong: rgba(10, 26, 32, 0.90);
-  --border: rgba(94, 234, 212, 0.16);
-  --border-light: rgba(255, 255, 255, 0.12);
-  --ink: #F2FBF9;
-  --muted: #8FAEB0;
-  --cyan: #2DD4BF;
-  --cyan-bright: #67E8F9;
+  --bg: #F4F5F8;
+  --obsidian: #0A0D14;
+  --ink: #030304;
+  --muted: #5C5F6E;
+  --violet: #4C39E0;
+  --cobalt: #6B7CEA;
   --emerald: #10B981;
-  --alert: #F43F5E;
-  --obsidian: #020608;
-  --radius-xl: 22px;
+  --crimson: #E11D48;
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-light: rgba(255, 255, 255, 0.95);
+  --shadow: 0 18px 42px -16px rgba(15, 23, 42, 0.12);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
   --radius-pill: 9999px;
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }

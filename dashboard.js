@@ -3,7 +3,8 @@
     { id: "#GP-19254", domain: "real-saas-journal.io", dr: 62, ask: 150, final: 90, status: "Approved", email: "editor@real-saas-journal.io", date: "Dec 19" },
     { id: "#GP-19253", domain: "techfounder.co", dr: 54, ask: 180, final: 75, status: "Negotiating", email: "partners@techfounder.co", date: "Dec 18" },
     { id: "#GP-19252", domain: "aiworkflows.dev", dr: 48, ask: 110, final: 55, status: "Live", email: "hello@aiworkflows.dev", date: "Dec 16" },
-    { id: "#GP-19251", domain: "random-coupon-pbn.net", dr: 51, ask: 190, final: 0, status: "Blocked PBN", email: "reseller@mail.net", date: "Dec 15" }
+    { id: "#GP-19251", domain: "random-coupon-pbn.net", dr: 51, ask: 190, final: 0, status: "Blocked PBN", email: "reseller@mail.net", date: "Dec 15" },
+    { id: "#GP-19250", domain: "growthmetrics.io", dr: 67, ask: 240, final: 120, status: "Approved", email: "editorial@growthmetrics.io", date: "Dec 14" }
   ];
   const tbody = document.getElementById("dashTableBody");
   const modal = document.getElementById("detailModal");
