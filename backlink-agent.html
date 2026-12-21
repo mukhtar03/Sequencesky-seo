@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent 3: CSV X-Ray & Backlinks — SequenceSky SEO Agent</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/nav-footer.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div class="hex-stage"></div>
+  <header class="top-nav">
+  <a href="../index.html" class="brand-pill"><span class="brand-orb"></span>SequenceSky</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="../index.html">Stage</a>
+    <a href="../pages/tech-agent.html">Tech & GEO</a>
+    <a href="../pages/content-agent.html">Content</a>
+    <a href="../pages/backlink-agent.html" class="active">Backlinks</a>
+    <a href="../pages/console.html">Live</a>
+    <a href="../pages/dashboard.html">Dashboard</a>
+    <a href="../pages/pricing.html">Pricing</a>
+  </nav>
+  <a href="../pages/console.html" class="btn-pill btn-obsidian">Activate Agent &#8599;</a>
+</header>
+  <main class="page-main">
+    <div class="container">
+      <span class="section-badge"><span class="dot-live"></span> Agent 03 · Zero-Cost Browser X-Ray</span>
+    <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0;">Seller-List X-Ray &amp; Anti-PBN Filter</h1>
+    <p class="muted" style="max-width:660px;">Paste any CSV price list from a guest-post seller or reseller below. Runs 100% in your browser ($0 API tokens) to flag likely PBNs and suggest fair counter-offers.</p>
+    <div class="glass-card feature-card" style="margin-top:24px;">
+      <textarea id="csvInput" rows="5" style="width:100%; border:1px solid var(--border-subtle); border-radius:14px; padding:14px; font-family:monospace; font-size:13px;">domain,dr,traffic,price
+example-tech-blog.com,58,120,240
+real-saas-journal.io,62,18400,150
+random-coupon-pbn.net,51,45,190</textarea>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="runXrayBtn" class="btn-pill btn-emerald">Run Free X-Ray</button>
+      </div>
+      <div style="overflow-x:auto; margin-top:20px;">
+        <table class="data-table">
+          <thead><tr><th>Domain</th><th>DR</th><th>Traffic</th><th>Ask</th><th>Fair Counter</th><th>PBN Risk</th></tr></thead>
+          <tbody id="xrayResults"></tbody>
+        </table>
+      </div>
+    </div>
+    <script src="../js/xray-engine.js"></script>
+    <script>
+      document.getElementById("runXrayBtn").addEventListener("click", () => {
+        const rows = window.parseSellerCSV(document.getElementById("csvInput").value);
+        document.getElementById("xrayResults").innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${r.domain}</strong></td>
+            <td>${r.dr}</td>
+            <td>${r.traffic.toLocaleString()}</td>
+            <td>$${r.ask}</td>
+            <td><strong>$${r.estFair}</strong></td>
+            <td><span class="tag ${r.flagged ? "tag-risk" : "tag-safe"}">${r.flagged ? "Flagged · " : "Safe · "}${r.risk}%</span></td>
+          </tr>`).join("");
+      });
+    </script>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="brand-pill"><span class="dot-live"></span> All 3 Agents Online</div>
+      <div class="footer-links">
+        <a href="../pages/tech-agent.html">Tech & GEO</a>
+        <a href="../pages/content-agent.html">Content</a>
+        <a href="../pages/backlink-agent.html">Backlinks</a>
+        <a href="../pages/pricing.html">Pricing</a>
+        <a href="../pages/legal.html">Terms · Privacy · Refund</a>
+      </div>
+      <div class="social-links" aria-label="Social Links">
+        <a href="https://x.com" target="_blank" rel="noopener">X</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+</body>
+</html>

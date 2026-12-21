@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client & Agency Dashboard — SequenceSky SEO Agent</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/nav-footer.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div class="hex-stage"></div>
+  <header class="top-nav">
+  <a href="../index.html" class="brand-pill"><span class="brand-orb"></span>SequenceSky</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="../index.html">Stage</a>
+    <a href="../pages/tech-agent.html">Tech & GEO</a>
+    <a href="../pages/content-agent.html">Content</a>
+    <a href="../pages/backlink-agent.html">Backlinks</a>
+    <a href="../pages/console.html">Live</a>
+    <a href="../pages/dashboard.html" class="active">Dashboard</a>
+    <a href="../pages/pricing.html">Pricing</a>
+  </nav>
+  <a href="../pages/console.html" class="btn-pill btn-obsidian">Activate Agent &#8599;</a>
+</header>
+  <main class="page-main">
+    <div class="container">
+      <span class="section-badge">Unified Workspace · RLS Protected</span>
+    <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0;">Client &amp; Agency Control Center</h1>
+    <div class="grid-3" style="margin-top:24px;">
+      <div class="glass-card feature-card"><div class="muted">Active Credits</div><h2 style="margin-top:6px;">3 Free Starter</h2></div>
+      <div class="glass-card feature-card"><div class="muted">Pending Approvals</div><h2 style="margin-top:6px;">2 Ready</h2></div>
+      <div class="glass-card feature-card"><div class="muted">Database Status</div><h2 id="dbStatus" style="margin-top:6px; font-size:20px;">Demo Mode</h2></div>
+    </div>
+    <div class="glass-card feature-card" style="margin-top:20px;">
+      <h3>Connectors</h3>
+      <p class="muted" style="margin:6px 0 14px;">Connect your tools so the agents manage workflows automatically (optional BYOK lives under Advanced Settings).</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="tag tag-info">Google Search Console</span>
+        <span class="tag tag-info">Gmail / Outlook</span>
+        <span class="tag tag-info">WordPress Draft API</span>
+        <span class="tag tag-info">Ahrefs / Semrush (Optional)</span>
+      </div>
+    </div>
+    <script src="../js/auth-db.js"></script>
+    <script>document.getElementById("dbStatus").textContent = window.SequenceSkyAuth.getStatusLabel();</script>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="brand-pill"><span class="dot-live"></span> All 3 Agents Online</div>
+      <div class="footer-links">
+        <a href="../pages/tech-agent.html">Tech & GEO</a>
+        <a href="../pages/content-agent.html">Content</a>
+        <a href="../pages/backlink-agent.html">Backlinks</a>
+        <a href="../pages/pricing.html">Pricing</a>
+        <a href="../pages/legal.html">Terms · Privacy · Refund</a>
+      </div>
+      <div class="social-links" aria-label="Social Links">
+        <a href="https://x.com" target="_blank" rel="noopener">X</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+</body>
+</html>

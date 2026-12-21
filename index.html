@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D AI SEO Agent Stage — SequenceSky SEO Agent</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/nav-footer.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="hex-stage"></div>
+  <header class="top-nav">
+  <a href="index.html" class="brand-pill"><span class="brand-orb"></span>SequenceSky</a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="index.html" class="active">Stage</a>
+    <a href="pages/tech-agent.html">Tech & GEO</a>
+    <a href="pages/content-agent.html">Content</a>
+    <a href="pages/backlink-agent.html">Backlinks</a>
+    <a href="pages/console.html">Live</a>
+    <a href="pages/dashboard.html">Dashboard</a>
+    <a href="pages/pricing.html">Pricing</a>
+  </nav>
+  <a href="pages/console.html" class="btn-pill btn-obsidian">Activate Agent &#8599;</a>
+</header>
+  <main class="page-main">
+    <div class="container">
+      <section class="hero-grid">
+      <div>
+        <span class="section-badge"><span class="dot-live"></span> 3-Agent Autonomous SEO Engine</span>
+        <h1 style="font-size: clamp(2.4rem, 5vw, 4.1rem); margin: 18px 0 16px;">
+          Your AI SEO Agent.<br/>Built for Outcomes.
+        </h1>
+        <p class="muted" style="font-size: 16px; max-width: 520px;">
+          Not another free audit PDF. Watch 3 connected agents fix technical/GEO issues, write ready-to-publish pages, filter fake PBN sites, and negotiate guest-post prices — pausing at your one-click Approve gate.
+        </p>
+        <div class="prompt-shell">
+          <input id="heroPromptInput" type="text" placeholder="Enter your domain or paste a seller site..." />
+          <button id="activateAgentBtn" class="btn-pill btn-obsidian">Start Agent</button>
+        </div>
+        <p id="heroFeedback" class="muted" style="font-size: 13px; margin-top: 10px;"></p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
+          <a href="pages/backlink-agent.html" class="btn-pill btn-emerald">Try Free CSV X-Ray</a>
+          <a href="pages/dashboard.html" class="btn-pill btn-glass">Open Client Dashboard</a>
+        </div>
+      </div>
+
+      <div class="glass-card agent-stage-card">
+        <canvas id="agentCanvas" aria-label="Interactive 3D AI Agent"></canvas>
+        <div id="agentMoodLabel" class="section-badge">Calm · Ready to Execute</div>
+        <div class="telemetry-card">
+          <div class="telemetry-row">
+            <div>
+              <div id="telemetryTitle" style="font-size:12px; color:var(--ink-secondary); font-weight:600;">SEO Focus Score</div>
+              <div id="telemetryValue" style="font-size:22px; font-weight:700; margin-top:2px;">94 / 100</div>
+              <div id="telemetrySub" style="font-size:12px; color:var(--ink-muted);">Schema &amp; llms.txt synced</div>
+            </div>
+            <div class="bar-group" aria-hidden="true">
+              <span style="height:22px;"></span>
+              <span style="height:34px;"></span>
+              <span style="height:28px;"></span>
+              <span style="height:42px;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3" style="margin-top: 56px;">
+      <article class="glass-card feature-card">
+        <span class="tag tag-info">Agent 01</span>
+        <h3>Technical &amp; GEO Fixer</h3>
+        <p class="muted">Generates deployable JSON-LD schema, robots.txt, and llms.txt updates so Google, ChatGPT, and Perplexity cite you accurately.</p>
+        <a href="pages/tech-agent.html" class="btn-pill btn-glass" style="margin-top:16px;">Open Agent 1 &#8594;</a>
+      </article>
+      <article class="glass-card feature-card">
+        <span class="tag tag-info">Agent 02</span>
+        <h3>On-Page &amp; Content Studio</h3>
+        <p class="muted">Reads real keyword gaps, drafts optimized pages and guest-post articles, and queues WordPress drafts behind your approval.</p>
+        <a href="pages/content-agent.html" class="btn-pill btn-glass" style="margin-top:16px;">Open Agent 2 &#8594;</a>
+      </article>
+      <article class="glass-card feature-card">
+        <span class="tag tag-safe">Agent 03</span>
+        <h3>Backlink &amp; Price-Memory</h3>
+        <p class="muted">Upload any seller CSV price list to flag fake PBNs instantly, track historical prices, and automate email counter-offers.</p>
+        <a href="pages/backlink-agent.html" class="btn-pill btn-glass" style="margin-top:16px;">Open Agent 3 &#8594;</a>
+      </article>
+    </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="brand-pill"><span class="dot-live"></span> All 3 Agents Online</div>
+      <div class="footer-links">
+        <a href="pages/tech-agent.html">Tech & GEO</a>
+        <a href="pages/content-agent.html">Content</a>
+        <a href="pages/backlink-agent.html">Backlinks</a>
+        <a href="pages/pricing.html">Pricing</a>
+        <a href="pages/legal.html">Terms · Privacy · Refund</a>
+      </div>
+      <div class="social-links" aria-label="Social Links">
+        <a href="https://x.com" target="_blank" rel="noopener">X</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script src="js/agent-3d.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/ui-interactions.js"></script>
+</body>
+</html>
