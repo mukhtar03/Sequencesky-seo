@@ -3,94 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Autonomous Stage — SequenceSky AI SEO Agent</title>
-  <link rel="stylesheet" href="tokens.css?v=6" />
-  <link rel="stylesheet" href="base.css?v=6" />
-  <link rel="stylesheet" href="nav-footer.css?v=6" />
-  <link rel="stylesheet" href="components.css?v=6" />
+  <title>Run Many Agents As One — SequenceSky AI SEO Agent</title>
+  <link rel="stylesheet" href="tokens.css?v=7" />
+  <link rel="stylesheet" href="base.css?v=7" />
+  <link rel="stylesheet" href="nav-footer.css?v=7" />
+  <link rel="stylesheet" href="components.css?v=7" />
 </head>
 <body>
-  <canvas id="bgCanvas"></canvas>
+  <canvas id="strandCanvas"></canvas>
   <div id="introOverlay" class="intro-overlay">
-  <div class="intro-stage">
-    <div class="intro-ring"></div>
-    <div class="intro-ring r2"></div>
-    <canvas id="introCanvas" aria-label="3D Sky Agent Intro"></canvas>
-  </div>
-  <div class="intro-title">Meet Sky. Your 3D SEO Agent.</div>
-  <button id="enterStageBtn" class="btn-3d btn-emerald" style="margin-top:20px;">Enter Stage &#8599;</button>
+  <div class="intro-text">SequenceSky</div>
+  <div class="intro-sub">Initializing 3-Agent SEO Engine...</div>
+  <button id="enterStageBtn" class="btn-3d btn-glass" style="margin-top:22px;">Enter &#8599;</button>
 </div>
   <header class="top-nav">
-  <a href="index.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>SequenceSky</a>
+  <a href="index.html" class="mini-nav-btn"><span class="mini-orb"></span>SequenceSky</a>
   <nav class="nav-links-wrap" aria-label="Primary">
-    <a href="index.html" data-nav class="mini-nav-btn active"><span class="mini-orb" aria-hidden="true"></span>Stage</a>
-    <a href="tech-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Tech & GEO</a>
-    <a href="content-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Content</a>
-    <a href="backlink-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Backlinks</a>
-    <a href="console.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Live View</a>
-    <a href="dashboard.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Dashboard</a>
-    <a href="pricing.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Pricing</a>
-    <button type="button" data-open-byok class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>BYOK</button>
+    <a href="index.html" class="mini-nav-btn active"><span class="mini-orb"></span>Stage</a>
+    <a href="tech-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Tech & GEO</a>
+    <a href="content-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Content</a>
+    <a href="backlink-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Backlinks</a>
+    <a href="console.html" class="mini-nav-btn"><span class="mini-orb"></span>Live View</a>
+    <a href="dashboard.html" class="mini-nav-btn"><span class="mini-orb"></span>Dashboard</a>
+    <a href="pricing.html" class="mini-nav-btn"><span class="mini-orb"></span>Pricing</a>
+    <button type="button" data-open-byok class="mini-nav-btn"><span class="mini-orb"></span>BYOK</button>
   </nav>
+  <a href="console.html" class="cta-top desktop-only">See it run</a>
   <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu">&#9776;</button>
 </header>
 <div id="mobileDrawer" class="mobile-drawer">
-  <a href="index.html" data-nav class="mini-nav-btn active"><span class="mini-orb" aria-hidden="true"></span>Stage</a>
-  <a href="tech-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Tech & GEO</a>
-  <a href="content-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Content</a>
-  <a href="backlink-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Backlinks</a>
-  <a href="console.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Live View</a>
-  <a href="dashboard.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Dashboard</a>
-  <a href="pricing.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Pricing</a>
-  <button type="button" data-open-byok class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>BYOK / Settings</button>
+  <a href="index.html" class="mini-nav-btn active"><span class="mini-orb"></span>Stage</a>
+  <a href="tech-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Tech & GEO</a>
+  <a href="content-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Content</a>
+  <a href="backlink-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Backlinks</a>
+  <a href="console.html" class="mini-nav-btn"><span class="mini-orb"></span>Live View</a>
+  <a href="dashboard.html" class="mini-nav-btn"><span class="mini-orb"></span>Dashboard</a>
+  <a href="pricing.html" class="mini-nav-btn"><span class="mini-orb"></span>Pricing</a>
+  <button type="button" data-open-byok class="mini-nav-btn"><span class="mini-orb"></span>BYOK / Settings</button>
 </div>
   <main class="full-page">
     
-<section class="hero-layout">
-  <div>
-    <span class="pill-badge"><span class="dot-live"></span> 3-Agent Autonomous SEO Engine</span>
-    <h1 class="tagline-grad" style="font-size: clamp(2.4rem, 5.2vw, 4.4rem); margin: 16px 0 12px; line-height: 1.05;">
-      Stop Reading Audits.<br/>Deploy Your SEO Agent.
-    </h1>
-    <p class="muted" style="font-size: 16px; max-width: 540px;">
-      Sky audits schema &amp; GEO, drafts content, flags fake PBN sites, and negotiates guest-post prices — pausing at your one-click <strong>Approve &amp; Pay</strong> gate.
-    </p>
-    <div class="prompt-box">
-      <input id="heroPromptInput" type="text" placeholder="Enter your domain or paste a seller site..." />
-      <button id="activateAgentBtn" class="btn-3d btn-dark">Launch &#8599;</button>
-    </div>
-    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
-      <a href="backlink-agent.html" data-nav class="btn-3d btn-emerald">Free CSV X-Ray</a>
-      <a href="dashboard.html" data-nav class="btn-3d btn-glass">Control Center</a>
-    </div>
+<section class="strand-hero">
+  <div class="strand-callouts">
+    <div class="callout-node c-tech"><strong>Tech &amp; GEO Agent</strong><span>Schema &amp; llms.txt synced</span></div>
+    <div class="callout-node c-content"><strong>Content Agent</strong><span>24 of 24 pages mapped</span></div>
+    <div class="callout-node c-backlink alert"><strong>Backlink Agent</strong><span>Waiting for you</span></div>
   </div>
-  <div class="hero-avatar-stage">
-    <div id="heroAvatarWrap" class="hero-avatar-wrap">
-      <div id="heroGlow" class="hero-glow"></div>
-      <canvas id="agentCanvas" aria-label="Interactive 3D Sky Agent"></canvas>
+  <div class="hero-bottom">
+    <h1 class="hero-headline">Run many<br/>agents as one</h1>
+    <div class="hero-sub-col">
+      <p class="hero-sub">SequenceSky ties your Technical, Content, and Backlink SEO agents into one workflow and waits for you when a decision is needed.</p>
+      <div class="prompt-box">
+        <input id="heroPromptInput" type="text" placeholder="Enter your domain..." />
+        <button id="activateAgentBtn" class="btn-3d btn-dark" style="padding:9px 18px;">See it run</button>
+      </div>
     </div>
-    <span id="agentMoodLabel" class="pill-badge">Calm · Tap Sky to Activate</span>
   </div>
 </section>
-<section class="grid-3" style="margin-top:34px;">
-  <div class="glass-3d card-pad"><span class="tag tag-info">Agent 01</span><h3 style="margin:10px 0 6px;">Tech &amp; GEO Fixer</h3><p class="muted">Schema, robots.txt &amp; llms.txt updates deployed cleanly.</p><a href="tech-agent.html" data-nav class="btn-3d btn-glass" style="margin-top:14px;">Open Agent &#8594;</a></div>
-  <div class="glass-3d card-pad"><span class="tag tag-info">Agent 02</span><h3 style="margin:10px 0 6px;">Content &amp; Guest Posts</h3><p class="muted">Keyword-gap drafts and guest posts queued for approval.</p><a href="content-agent.html" data-nav class="btn-3d btn-glass" style="margin-top:14px;">Open Agent &#8594;</a></div>
-  <div class="glass-3d card-pad"><span class="tag tag-safe">Agent 03</span><h3 style="margin:10px 0 6px;">Backlink &amp; Price-Memory</h3><p class="muted">Zero-cost CSV X-Ray, Anti-PBN filter &amp; email counter-offers.</p><a href="backlink-agent.html" data-nav class="btn-3d btn-glass" style="margin-top:14px;">Open Agent &#8594;</a></div>
+
+<section class="strand-wait">
+  <div class="wait-top">
+    <h2 class="wait-headline">When one<br/>needs you,<br/>it waits</h2>
+    <p class="hero-sub" style="max-width:290px;">The other agents keep working. Approve the step and the strand moves again.</p>
+  </div>
+  <div class="approval-card">
+    <div class="approval-head">
+      <strong>Backlink agent</strong>
+      <span id="gateStatusText" class="status-waiting">Waiting</span>
+    </div>
+    <p id="gateBodyText" class="muted" style="font-size:13px; margin-bottom:14px;">Guest post on real-saas-journal.io negotiated to $90 (down from $240 ask). Over your $75 auto-limit.</p>
+    <button id="approveGateBtn" type="button" class="btn-3d btn-dark">Approve placement</button>
+  </div>
+</section>
+
+<section class="grid-3" style="margin-top:24px;">
+  <div class="glass-3d card-pad"><span class="tag tag-info">Agent 01</span><h3 style="margin:10px 0 6px;">Tech &amp; GEO Fixer</h3><p class="muted">Schema, robots.txt &amp; llms.txt updates ready to deploy.</p><a href="tech-agent.html" class="btn-3d btn-glass" style="margin-top:14px;">Open Agent &#8594;</a></div>
+  <div class="glass-3d card-pad"><span class="tag tag-info">Agent 02</span><h3 style="margin:10px 0 6px;">Content &amp; Guest Posts</h3><p class="muted">Keyword-gap drafts queued behind your approval gate.</p><a href="content-agent.html" class="btn-3d btn-glass" style="margin-top:14px;">Open Agent &#8594;</a></div>
+  <div class="glass-3d card-pad"><span class="tag tag-safe">Agent 03</span><h3 style="margin:10px 0 6px;">Backlink &amp; Price-Memory</h3><p class="muted">Zero-cost CSV X-Ray, Anti-PBN filter &amp; counter-offers.</p><a href="backlink-agent.html" class="btn-3d btn-glass" style="margin-top:14px;">Open Agent &#8594;</a></div>
 </section>
   </main>
   <footer class="site-footer">
   <div class="footer-bar">
     <span class="pill-badge"><span class="dot-live"></span> All 3 Agents Online</span>
-    <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
-      <a href="tech-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Tech</a>
-      <a href="content-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Content</a>
-      <a href="backlink-agent.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Backlinks</a>
-      <a href="legal.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>Legal</a>
+    <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
+      <a href="tech-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Tech</a>
+      <a href="content-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Content</a>
+      <a href="backlink-agent.html" class="mini-nav-btn"><span class="mini-orb"></span>Backlinks</a>
+      <a href="legal.html" class="mini-nav-btn"><span class="mini-orb"></span>Legal</a>
     </div>
   </div>
 </footer>
-<a href="console.html" data-nav id="skyCompanion" class="sky-companion" title="Open Live Agent">
-  <span class="sky-companion-orb" aria-hidden="true"><span class="comp-visor"><span class="comp-eye"></span><span class="comp-eye"></span></span></span>
+<a href="console.html" id="skyCompanion" class="sky-companion" title="Open Live Agent">
+  <span class="sky-companion-orb"><span class="comp-visor"><span class="comp-eye"></span><span class="comp-eye"></span></span></span>
 </a>
 <div id="byokModal" class="modal-backdrop">
   <div class="modal-card">
@@ -98,18 +102,17 @@
       <h3>BYOK &amp; Agent Settings</h3>
       <button type="button" data-close-byok class="btn-3d btn-glass" style="padding:6px 12px;">&#10005;</button>
     </div>
-    <p class="muted" style="font-size:13px;">Optional: leave blank for Free One-Click Mode, or paste your own API key (stored locally).</p>
+    <p class="muted" style="font-size:13px;">Leave blank for Free One-Click Mode, or paste your own API key (stored locally).</p>
     <select id="byokProvider"><option>Gemini Free / Pro</option><option>OpenRouter</option><option>Ahrefs / Semrush API</option></select>
     <input id="byokKeyInput" type="password" placeholder="Paste API key..." />
     <div style="display:flex; gap:10px; align-items:center;">
-      <button id="saveByokBtn" type="button" class="btn-3d btn-violet">Save</button>
+      <button id="saveByokBtn" type="button" class="btn-3d btn-emerald">Save</button>
       <span id="byokStatus" class="muted" style="font-size:12px;"></span>
     </div>
   </div>
 </div>
-  <script src="bg-3d.js?v=6"></script>
-  <script src="agent-3d.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="strand-3d.js?v=7"></script>
+  <script src="app.js?v=7"></script>
   
 </body>
 </html>

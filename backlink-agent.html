@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agent 3: Backlinks & X-Ray — SequenceSky AI SEO Agent</title>
-  <link rel="stylesheet" href="tokens.css?v=6" />
-  <link rel="stylesheet" href="base.css?v=6" />
-  <link rel="stylesheet" href="nav-footer.css?v=6" />
-  <link rel="stylesheet" href="components.css?v=6" />
+  <link rel="stylesheet" href="tokens.css?v=7" />
+  <link rel="stylesheet" href="base.css?v=7" />
+  <link rel="stylesheet" href="nav-footer.css?v=7" />
+  <link rel="stylesheet" href="components.css?v=7" />
 </head>
 <body>
-  <canvas id="bgCanvas"></canvas>
+  <canvas id="strandCanvas"></canvas>
   
   <header class="top-nav">
   <a href="index.html" data-nav class="mini-nav-btn"><span class="mini-orb" aria-hidden="true"></span>SequenceSky</a>
@@ -48,7 +48,7 @@ random-coupon-pbn.net,51,45,190</textarea>
   <button id="runXrayBtn" class="btn-3d btn-emerald" style="margin-top:12px;">Run Free X-Ray</button>
   <div style="overflow-x:auto; margin-top:16px;"><table class="data-table"><thead><tr><th>Domain</th><th>DR</th><th>Traffic</th><th>Ask</th><th>Fair</th><th>Risk</th></tr></thead><tbody id="xrayResults"></tbody></table></div>
 </div>
-<script src="xray-engine.js?v=6"></script>
+<script src="xray-engine.js?v=7"></script>
 <script>
 document.getElementById("runXrayBtn").addEventListener("click", () => {
   const rows = window.parseSellerCSV(document.getElementById("csvInput").value);
@@ -85,9 +85,8 @@ document.getElementById("runXrayBtn").addEventListener("click", () => {
     </div>
   </div>
 </div>
-  <script src="bg-3d.js?v=6"></script>
-  <script src="agent-3d.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="strand-3d.js?v=7"></script>
+  <script src="app.js?v=7"></script>
   
 </body>
 </html>

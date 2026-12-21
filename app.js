@@ -1,64 +1,62 @@
 (function () {
-  // Always reset leaving state when navigating back
   window.addEventListener("pageshow", () => document.body.classList.remove("page-leaving"));
 
-  // Cinematic 3D Intro
+  // Instant zero-lag intro
   const intro = document.getElementById("introOverlay");
   const enterBtn = document.getElementById("enterStageBtn");
   if (intro) {
-    const closeIntro = () => intro.classList.add("hidden");
-    if (enterBtn) enterBtn.addEventListener("click", closeIntro);
-    setTimeout(closeIntro, 2400);
+    const close = () => intro.classList.add("hidden");
+    if (enterBtn) enterBtn.addEventListener("click", close);
+    setTimeout(close, 1600);
   }
 
   // Mobile Menu Drawer
   const mBtn = document.getElementById("mobileMenuBtn");
   const mDrawer = document.getElementById("mobileDrawer");
-  if (mBtn && mDrawer) {
-    mBtn.addEventListener("click", () => mDrawer.classList.toggle("open"));
-  }
+  if (mBtn && mDrawer) mBtn.addEventListener("click", () => mDrawer.classList.toggle("open"));
 
-  // Safe, never-stuck page transition
-  document.querySelectorAll("a[data-nav]").forEach((a) => {
-    a.addEventListener("click", (e) => {
-      const href = a.getAttribute("href");
-      if (!href || href.startsWith("http") || href.startsWith("#")) return;
-      e.preventDefault();
-      document.body.classList.add("page-leaving");
-      setTimeout(() => { window.location.href = href; }, 190);
+  // TRUE 3D Left/Right/Up/Down Looking on ALL Mini-Avatars & Floating Companion
+  const orbs = Array.from(document.querySelectorAll(".mini-orb, .sky-companion-orb"));
+  window.addEventListener("pointermove", (e) => {
+    const rx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2;
+    const ry = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+    orbs.forEach((orb) => {
+      orb.style.setProperty("--eye-x", `${(rx * 2.6).toFixed(2)}px`);
+      orb.style.setProperty("--eye-y", `${(ry * 2.2).toFixed(2)}px`);
+      orb.style.transform = `perspective(240px) rotateY(${(rx * 28).toFixed(1)}deg) rotateX(${(-ry * 24).toFixed(1)}deg)`;
     });
-  });
+  }, { passive: true });
 
-  // Hero 3D transparent robot pointer tilt + scroll reaction
-  const heroWrap = document.getElementById("heroAvatarWrap");
-  const heroGlow = document.getElementById("heroGlow");
-  const moodLabel = document.getElementById("agentMoodLabel");
-  let active = false;
-  if (heroWrap) {
-    window.addEventListener("pointermove", (e) => {
-      const r = heroWrap.getBoundingClientRect();
-      const rx = Math.max(-16, Math.min(16, (e.clientY - (r.top + r.height / 2)) / 24));
-      const ry = Math.max(-20, Math.min(20, (e.clientX - (r.left + r.width / 2)) / 20));
-      heroWrap.style.transform = `rotateX(${-rx}deg) rotateY(${ry}deg)`;
-    }, { passive: true });
-    heroWrap.addEventListener("pointerdown", () => {
-      active = !active;
-      if (heroGlow) heroGlow.style.background = active
-        ? "radial-gradient(circle, rgba(16,185,129,0.38) 0%, rgba(52,211,153,0.14) 48%, transparent 72%)"
-        : "radial-gradient(circle, rgba(76,57,224,0.28) 0%, rgba(16,185,129,0.12) 45%, transparent 72%)";
-      if (moodLabel) moodLabel.textContent = active ? "Active · Autonomous Mode" : "Calm · Tap Sky to Activate";
-    });
-  }
-
-  // Autonomous scroll motion for floating companion avatar
+  // Scroll-driven sway on companion
   const comp = document.getElementById("skyCompanion");
   if (comp) {
     window.addEventListener("scroll", () => {
       const y = window.scrollY || 0;
-      const sway = Math.sin(y / 120) * 14;
-      const rot = Math.cos(y / 120) * 8;
-      comp.style.transform = `translate3d(${sway}px, ${Math.min(0, -y * 0.04)}px, 0) rotate(${rot}deg)`;
+      comp.style.transform = `translate3d(${Math.sin(y / 120) * 8}px, 0, 0)`;
     }, { passive: true });
+  }
+
+  // Approval Gate toggle (Strand-style live workflow pause/resume!)
+  const approveBtn = document.getElementById("approveGateBtn");
+  const gateStatus = document.getElementById("gateStatusText");
+  const gateBody = document.getElementById("gateBodyText");
+  let waiting = true;
+  if (approveBtn && gateStatus) {
+    approveBtn.addEventListener("click", () => {
+      waiting = !waiting;
+      if (window.setStrandWaiting) window.setStrandWaiting(waiting);
+      if (waiting) {
+        gateStatus.textContent = "Waiting";
+        gateStatus.className = "status-waiting";
+        gateBody.textContent = "Guest post on real-saas-journal.io negotiated to $90 (down from $240 ask). Over your $75 auto-limit.";
+        approveBtn.textContent = "Approve placement";
+      } else {
+        gateStatus.textContent = "Running";
+        gateStatus.className = "status-running";
+        gateBody.textContent = "Approved! Agent 3 is moving again — finalizing link placement & monitoring live status.";
+        approveBtn.textContent = "Hold again";
+      }
+    });
   }
 
   // BYOK Modal
@@ -76,7 +74,7 @@
     });
   }
 
-  // Hero launch button
+  // Hero Launch
   const launch = document.getElementById("activateAgentBtn");
   const inp = document.getElementById("heroPromptInput");
   if (launch && inp) {
