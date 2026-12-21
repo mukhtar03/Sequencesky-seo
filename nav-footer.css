@@ -69,3 +69,5 @@
   .nav-links-wrap { display: none; }
   .mobile-menu-btn { display: inline-flex; }
 }
+
+.mini-nav-btn img { max-width: 26px !important; max-height: 26px !important; }
