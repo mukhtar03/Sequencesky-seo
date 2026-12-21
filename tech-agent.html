@@ -13,41 +13,51 @@
   <canvas id="bgCanvas"></canvas>
   
   <header class="top-nav">
-  <a href="index.html" data-nav class="avatar-btn"><span class="mini-bot"></span>SequenceSky</a>
-  <nav class="avatar-nav-group" aria-label="Primary">
-    <a href="index.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Stage</a>
-    <a href="tech-agent.html" data-nav class="avatar-btn active"><span class="mini-bot"></span>Tech & GEO</a>
-    <a href="content-agent.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Content</a>
-    <a href="backlink-agent.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Backlinks</a>
-    <a href="console.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Live View</a>
-    <a href="dashboard.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Dashboard</a>
-    <a href="pricing.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Pricing</a>
+  <a href="index.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />SequenceSky</a>
+  <nav class="nav-links-wrap" aria-label="Primary">
+    <a href="index.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Stage</a>
+    <a href="tech-agent.html" data-nav class="mini-nav-btn active"><img src="sky-avatar.png" alt="" />Tech & GEO</a>
+    <a href="content-agent.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Content</a>
+    <a href="backlink-agent.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Backlinks</a>
+    <a href="console.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Live View</a>
+    <a href="dashboard.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Dashboard</a>
+    <a href="pricing.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Pricing</a>
+    <button type="button" data-open-byok class="mini-nav-btn"><img src="sky-avatar.png" alt="" />BYOK</button>
   </nav>
-  <button type="button" data-open-byok class="avatar-btn"><span class="mini-bot"></span>BYOK / Settings</button>
+  <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu">&#9776;</button>
 </header>
+<div id="mobileDrawer" class="mobile-drawer">
+  <a href="index.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Stage</a>
+  <a href="tech-agent.html" data-nav class="mini-nav-btn active"><img src="sky-avatar.png" alt="" />Tech & GEO</a>
+  <a href="content-agent.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Content</a>
+  <a href="backlink-agent.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Backlinks</a>
+  <a href="console.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Live View</a>
+  <a href="dashboard.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Dashboard</a>
+  <a href="pricing.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Pricing</a>
+  <button type="button" data-open-byok class="mini-nav-btn"><img src="sky-avatar.png" alt="" />BYOK / Settings</button>
+</div>
   <main class="full-page">
     
 <div class="glass-3d card-pad">
   <span class="pill-badge">Agent 01 · Technical SEO &amp; GEO</span>
   <h1 style="margin:12px 0 8px;">Technical, Schema &amp; llms.txt Fixer</h1>
-  <p class="muted">Generates ready-to-deploy JSON-LD schema, robots.txt, and llms.txt files so Google, ChatGPT, and Perplexity understand your site accurately.</p>
-  <a href="console.html" data-nav class="btn-3d btn-violet" style="margin-top:16px;">Run Live Technical Scan</a>
+  <p class="muted">Generates ready-to-deploy JSON-LD schema, robots.txt, and llms.txt updates.</p>
+  <a href="console.html" data-nav class="btn-3d btn-violet" style="margin-top:16px;">Run Live Scan</a>
 </div>
   </main>
   <footer class="site-footer">
-  <div class="glass-3d footer-bar">
-    <span class="pill-badge"><span class="dot-live"></span> All 3 Autonomous Agents Online</span>
-    <div class="avatar-nav-group">
-      <a href="tech-agent.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Tech</a>
-      <a href="content-agent.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Content</a>
-      <a href="backlink-agent.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Backlinks</a>
-      <a href="legal.html" data-nav class="avatar-btn"><span class="mini-bot"></span>Legal</a>
-      <a href="https://github.com/mukhtar03" target="_blank" rel="noopener" class="avatar-btn">GitHub</a>
+  <div class="footer-bar">
+    <span class="pill-badge"><span class="dot-live"></span> All 3 Agents Online</span>
+    <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+      <a href="tech-agent.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Tech</a>
+      <a href="content-agent.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Content</a>
+      <a href="backlink-agent.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Backlinks</a>
+      <a href="legal.html" data-nav class="mini-nav-btn"><img src="sky-avatar.png" alt="" />Legal</a>
     </div>
   </div>
 </footer>
-<a href="console.html" data-nav id="skyCompanion" class="sky-companion" title="Ask Sky Agent">
-  <span class="mini-visor"><span class="mini-eye"></span><span class="mini-eye"></span></span>
+<a href="console.html" data-nav id="skyCompanion" class="sky-companion" title="Open Live Agent">
+  <img src="sky-avatar.png" alt="Sky Agent" />
 </a>
 <div id="byokModal" class="modal-backdrop">
   <div class="modal-card">
@@ -55,19 +65,16 @@
       <h3>BYOK &amp; Agent Settings</h3>
       <button type="button" data-close-byok class="btn-3d btn-glass" style="padding:6px 12px;">&#10005;</button>
     </div>
-    <p class="muted" style="font-size:13px;">Optional: leave blank to use Free One-Click Mode, or paste your own OpenRouter / Gemini key stored only in your browser.</p>
-    <label style="font-size:12px; font-weight:700; display:block; margin-top:12px;">Provider</label>
+    <p class="muted" style="font-size:13px;">Optional: leave blank for Free One-Click Mode, or paste your own API key (stored locally).</p>
     <select id="byokProvider"><option>Gemini Free / Pro</option><option>OpenRouter</option><option>Ahrefs / Semrush API</option></select>
-    <label style="font-size:12px; font-weight:700;">API Key</label>
-    <input id="byokKeyInput" type="password" placeholder="Paste key (stored locally)..." />
+    <input id="byokKeyInput" type="password" placeholder="Paste API key..." />
     <div style="display:flex; gap:10px; align-items:center;">
-      <button id="saveByokBtn" type="button" class="btn-3d btn-violet">Save Settings</button>
+      <button id="saveByokBtn" type="button" class="btn-3d btn-violet">Save</button>
       <span id="byokStatus" class="muted" style="font-size:12px;"></span>
     </div>
   </div>
 </div>
   <script src="bg-3d.js"></script>
-  <script src="agent-3d.js"></script>
   <script src="app.js"></script>
   
 </body>
