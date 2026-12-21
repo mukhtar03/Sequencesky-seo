@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sequencesky.com/index.html</loc></url>
-  <url><loc>https://sequencesky.com/pages/tech-agent.html</loc></url>
-  <url><loc>https://sequencesky.com/pages/content-agent.html</loc></url>
-  <url><loc>https://sequencesky.com/pages/backlink-agent.html</loc></url>
-  <url><loc>https://sequencesky.com/pages/console.html</loc></url>
-  <url><loc>https://sequencesky.com/pages/dashboard.html</loc></url>
-  <url><loc>https://sequencesky.com/pages/pricing.html</loc></url>
-  <url><loc>https://sequencesky.com/pages/legal.html</loc></url>
+  <url><loc>https://sequencesky.com/tech-agent.html</loc></url>
+  <url><loc>https://sequencesky.com/content-agent.html</loc></url>
+  <url><loc>https://sequencesky.com/backlink-agent.html</loc></url>
+  <url><loc>https://sequencesky.com/console.html</loc></url>
+  <url><loc>https://sequencesky.com/dashboard.html</loc></url>
+  <url><loc>https://sequencesky.com/pricing.html</loc></url>
+  <url><loc>https://sequencesky.com/legal.html</loc></url>
 </urlset>

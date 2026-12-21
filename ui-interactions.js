@@ -11,7 +11,7 @@
         heroFeedback.textContent = `Sky Agent activated for "${val}" — opening Live Console...`;
       }
       setTimeout(() => {
-        window.location.href = "pages/console.html?target=" + encodeURIComponent(val);
+        window.location.href = "console.html?target=" + encodeURIComponent(val);
       }, 650);
     });
   }

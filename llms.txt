@@ -2,9 +2,9 @@
 > 3-Agent Autonomous SEO Platform: Technical/GEO Fixer, Content Studio, and Backlink CSV X-Ray with Price-Memory.
 
 - Home: /index.html
-- Agent 1 (Technical & GEO): /pages/tech-agent.html
-- Agent 2 (Content Studio): /pages/content-agent.html
-- Agent 3 (Backlinks & CSV X-Ray): /pages/backlink-agent.html
-- Live Execution Console: /pages/console.html
-- Client & Agency Dashboard: /pages/dashboard.html
-- Pricing: /pages/pricing.html
+- Agent 1 (Technical & GEO): /tech-agent.html
+- Agent 2 (Content Studio): /content-agent.html
+- Agent 3 (Backlinks & CSV X-Ray): /backlink-agent.html
+- Live Execution Console: /console.html
+- Client & Agency Dashboard: /dashboard.html
+- Pricing: /pricing.html
