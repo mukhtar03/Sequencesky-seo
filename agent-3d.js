@@ -1,5 +1,5 @@
 (function () {
-  function mountOrb(canvasId, isIntro) {
+  function mountOrb(canvasId) {
     const canvas = document.getElementById(canvasId);
     if (!canvas) return null;
     const ctx = canvas.getContext("2d");
@@ -8,7 +8,8 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 3);
       const r = canvas.getBoundingClientRect();
       if (!r.width) return;
-      canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+      canvas.width = r.width * dpr;
+      canvas.height = r.height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     const onMove = (e) => {
@@ -23,7 +24,11 @@
       pulse = 1;
       mood = mood === "violet" ? "emerald" : "violet";
       const lbl = document.getElementById("agentMoodLabel");
-      if (lbl) lbl.textContent = mood === "emerald" ? "Active · Autonomous Mode" : "Calm · Ready to Execute";
+      if (lbl) lbl.textContent = mood === "emerald" ? "Active · Autonomous Mode" : "Calm · Tap Sky to Activate";
+      const glow = document.getElementById("heroGlow");
+      if (glow) glow.style.background = mood === "emerald"
+        ? "radial-gradient(circle, rgba(16,185,129,0.38) 0%, rgba(52,211,153,0.14) 48%, transparent 72%)"
+        : "radial-gradient(circle, rgba(76,57,224,0.28) 0%, rgba(16,185,129,0.12) 45%, transparent 72%)";
     });
     function frame() {
       t += 0.032; pulse *= 0.92;
@@ -40,7 +45,6 @@
         halo.addColorStop(0, pal[2]); halo.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, rad * 1.9, 0, Math.PI * 2); ctx.fill();
 
-        // Dual 3D orbital gyro rings
         for (let i = 0; i < 2; i++) {
           ctx.save(); ctx.translate(cx, cy);
           ctx.rotate((i === 0 ? 0.38 : -0.45) + Math.sin(t * 0.6 + i) * 0.22);
@@ -48,22 +52,18 @@
           ctx.beginPath(); ctx.ellipse(0, 0, rad * 1.38, rad * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
           ctx.restore();
         }
-        // Glossy ceramic sphere
         const body = ctx.createRadialGradient(cx - rad * 0.35, cy - rad * 0.38, rad * 0.1, cx, cy, rad * 1.05);
         body.addColorStop(0, "#FFFFFF"); body.addColorStop(0.58, "#ECEFF9"); body.addColorStop(1, "#BAC4EA");
         ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = pal[0]; ctx.lineWidth = 3.5; ctx.stroke();
 
-        // Specular highlight
         ctx.fillStyle = "rgba(255,255,255,0.75)";
         ctx.beginPath(); ctx.ellipse(cx - rad * 0.32, cy - rad * 0.42, rad * 0.28, rad * 0.12, -0.5, 0, Math.PI * 2); ctx.fill();
 
-        // Glass visor tracking pointer
         const vx = cx + cxOff * 0.55, vy = cy - 2 + cyOff * 0.45;
         ctx.fillStyle = "#050712";
         ctx.beginPath(); ctx.roundRect(vx - rad * 0.56, vy - rad * 0.28, rad * 1.12, rad * 0.56, rad * 0.28); ctx.fill();
 
-        // Expressive eyes
         const blink = Math.sin(t * 1.3) > 0.96 ? 0.15 : 1;
         const ew = rad * 0.16, eh = rad * 0.16 * blink;
         ctx.fillStyle = pal[1];
@@ -78,11 +78,11 @@
     resize(); window.addEventListener("resize", resize); frame();
     return { setMood: (m) => { mood = m; pulse = 1; } };
   }
-  window.skyIntroOrb = mountOrb("introCanvas", true);
-  window.skyHeroOrb = mountOrb("agentCanvas", false);
+  window.skyIntroOrb = mountOrb("introCanvas");
+  window.skyHeroOrb = mountOrb("agentCanvas");
   window.setAgentMood = (m) => {
     if (window.skyHeroOrb) window.skyHeroOrb.setMood(m);
     const lbl = document.getElementById("agentMoodLabel");
-    if (lbl) lbl.textContent = m === "emerald" ? "Active · Autonomous Mode" : "Calm · Ready to Execute";
+    if (lbl) lbl.textContent = m === "emerald" ? "Active · Autonomous Mode" : "Calm · Tap Sky to Activate";
   };
 })();
