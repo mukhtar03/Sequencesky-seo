@@ -41,6 +41,7 @@
     <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
       <span class="pill-badge"><span class="dot-live"></span> Agent 03 · Zero-Cost Browser CSV X-Ray</span>
       <span id="dbStatusBadge" class="pill-badge">Checking database...</span>
+      <button id="openAuthBtn" type="button" class="btn btn-light" style="padding:6px 14px; font-size:12px;">Sign In</button>
     </div>
     <h1 style="font-size: clamp(2rem, 4.2vw, 3.1rem); margin: 14px 0 10px;">Seller-List X-Ray &amp; Anti-PBN Filter</h1>
     <p class="muted" style="max-width:680px; margin-bottom:20px;">Paste any CSV price list from a guest-post seller or reseller below. It runs in your browser (using 0 API tokens) to flag likely PBNs and calculate fair counter-offer prices.</p>
@@ -97,6 +98,24 @@ growthmetrics.io,67,24900,240</textarea>
     <span class="sky-companion-orb"><span class="comp-visor"><span class="comp-eye"></span><span class="comp-eye"></span></span></span>
   </a>
 
+  <!-- Sign In / Sign Up Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>Workspace Sign In</h3>
+        <button type="button" id="closeAuthBtn" class="btn btn-light" style="padding:6px 12px;">&#10005;</button>
+      </div>
+      <p class="muted" style="font-size:13px;">Sign in to save your CSV X-Ray results securely to your Supabase workspace.</p>
+      <input id="authEmailInput" type="email" placeholder="you@example.com" />
+      <input id="authPasswordInput" type="password" placeholder="Password (min 6 characters)" />
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button id="signInSubmitBtn" type="button" class="btn btn-emerald">Sign In</button>
+        <button id="signUpSubmitBtn" type="button" class="btn btn-violet">Create Account</button>
+      </div>
+      <p id="authMsg" class="muted" style="font-size:12.5px; margin-top:10px;"></p>
+    </div>
+  </div>
+
   <div id="byokModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -113,7 +132,7 @@ growthmetrics.io,67,24900,240</textarea>
     </div>
   </div>
 
-  <script src="auth-db.js?v=9"></script>
+  <script src="auth-db.js?v=10"></script>
   <script src="xray-engine.js?v=9"></script>
   <script>
     (function () {
@@ -123,7 +142,18 @@ growthmetrics.io,67,24900,240</textarea>
       const tbody = document.getElementById("xrayResults");
       const summary = document.getElementById("xraySummary");
       const dbBadge = document.getElementById("dbStatusBadge");
+      const openAuthBtn = document.getElementById("openAuthBtn");
+      const authModal = document.getElementById("authModal");
+      const closeAuthBtn = document.getElementById("closeAuthBtn");
+      const authMsg = document.getElementById("authMsg");
       let lastRows = [];
+
+      function refreshAuthUI() {
+        const auth = window.SequenceSkyAuth;
+        if (!auth) return;
+        if (dbBadge) dbBadge.textContent = auth.getStatusLabel();
+        if (openAuthBtn) openAuthBtn.textContent = auth.isSignedIn() ? "Sign Out" : "Sign In";
+      }
 
       function makeCell(text, bold) {
         const td = document.createElement("td");
@@ -171,23 +201,86 @@ growthmetrics.io,67,24900,240</textarea>
         }
       }
 
-      if (window.SequenceSkyAuth && dbBadge) {
-        window.SequenceSkyAuth.checkConnection().then((res) => {
-          dbBadge.textContent = res.label;
+      if (openAuthBtn) {
+        openAuthBtn.addEventListener("click", () => {
+          const auth = window.SequenceSkyAuth;
+          if (auth && auth.isSignedIn()) {
+            auth.signOut();
+            refreshAuthUI();
+            if (summary) summary.textContent = "Signed out.";
+          } else if (authModal) {
+            authModal.classList.add("open");
+          }
+        });
+      }
+
+      if (closeAuthBtn && authModal) {
+        closeAuthBtn.addEventListener("click", () => authModal.classList.remove("open"));
+      }
+
+      const signInBtn = document.getElementById("signInSubmitBtn");
+      const signUpBtn = document.getElementById("signUpSubmitBtn");
+
+      if (signInBtn) {
+        signInBtn.addEventListener("click", async () => {
+          const email = document.getElementById("authEmailInput").value.trim();
+          const pw = document.getElementById("authPasswordInput").value;
+          authMsg.textContent = "Signing in...";
+          const res = await window.SequenceSkyAuth.signIn(email, pw);
+          if (res.ok) {
+            authMsg.textContent = "Signed in!";
+            refreshAuthUI();
+            setTimeout(() => authModal.classList.remove("open"), 400);
+          } else {
+            authMsg.textContent = res.error;
+          }
+        });
+      }
+
+      if (signUpBtn) {
+        signUpBtn.addEventListener("click", async () => {
+          const email = document.getElementById("authEmailInput").value.trim();
+          const pw = document.getElementById("authPasswordInput").value;
+          authMsg.textContent = "Creating account...";
+          const res = await window.SequenceSkyAuth.signUp(email, pw);
+          if (res.ok) {
+            authMsg.textContent = res.needsConfirm ? res.message : "Account created & signed in!";
+            refreshAuthUI();
+            if (!res.needsConfirm) setTimeout(() => authModal.classList.remove("open"), 500);
+          } else {
+            authMsg.textContent = res.error;
+          }
         });
       }
 
       if (saveBtn) {
-        saveBtn.addEventListener("click", () => {
-          if (!window.SequenceSkyAuth || !window.SequenceSkyAuth.isConfigured()) {
-            summary.textContent = "Supabase not configured yet — keeping results in browser.";
+        saveBtn.addEventListener("click", async () => {
+          const auth = window.SequenceSkyAuth;
+          if (!auth || !auth.isConfigured()) {
+            summary.textContent = "Supabase not configured yet.";
+            return;
+          }
+          if (!auth.isSignedIn()) {
+            authModal.classList.add("open");
+            authMsg.textContent = "Please sign in first to save your rows.";
             return;
           }
           if (!lastRows.length) {
             summary.textContent = "Run X-Ray first before saving.";
             return;
           }
-          summary.textContent = "Supabase connected! Sign-in required next to save securely into your workspace.";
+          summary.textContent = "Saving to Supabase...";
+          const res = await auth.savePublishers(lastRows);
+          summary.textContent = res.ok
+            ? `Saved ${res.count} publisher(s) to Supabase!`
+            : res.error;
+        });
+      }
+
+      if (window.SequenceSkyAuth && dbBadge) {
+        window.SequenceSkyAuth.checkConnection().then((res) => {
+          dbBadge.textContent = res.label;
+          refreshAuthUI();
         });
       }
 
