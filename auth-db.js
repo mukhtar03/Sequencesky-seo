@@ -2,8 +2,8 @@
 // Works cleanly in local mode now, and switches to connected mode when Supabase keys are added later.
 
 window.SequenceSkyAuth = {
-  supabaseUrl: "", // Optional: paste your Supabase project URL later
-  supabaseAnonKey: "", // Optional: paste your Supabase anon key later
+  supabaseUrl: "https://caudkmdabkisfonlxqdc.supabase.co",
+  supabaseAnonKey: "sb_publishable_pmmRB8bO-Pwu3pBRXRD6dg_Rcjqt2d5",
 
   isConfigured() {
     return Boolean(this.supabaseUrl && this.supabaseAnonKey);
