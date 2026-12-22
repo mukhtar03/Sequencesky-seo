@@ -1,4 +1,4 @@
-// SequenceSky SEO — Separated Login Modal + 3-Tab Settings & Connectors Hub
+// SequenceSky SEO — Unified Auth, Top-Bar Fix & Custom Scrollable BYOK Settings Hub
 window.SequenceSkyAuth = {
   supabaseUrl: "https://caudkmdabkisfonlxqdc.supabase.co",
   supabaseAnonKey: "sb_publishable_pmmRB8bO-Pwu3pBRXRD6dg_Rcjqt2d5",
@@ -33,6 +33,7 @@ window.SequenceSkyAuth = {
     { id: "webhook", name: "Make / n8n Webhook", ph: "https://hook.eu1.make.com/..." }
   ],
 
+  selectedAi: "gemini",
   isConfigured() { return Boolean(this.supabaseUrl && this.supabaseAnonKey); },
   getBase() { return this.supabaseUrl.replace(/\/+$/, ""); },
   getSession() { try { return JSON.parse(sessionStorage.getItem("ss_sess") || "null"); } catch { return null; } },
@@ -111,62 +112,114 @@ window.SequenceSkyAuth = {
   },
 
   mount() {
-    if (document.getElementById("ssLoginModal")) return;
+    if (document.getElementById("ssSetModal")) return;
     const st = document.createElement("style");
-    st.textContent = `.ss-bd{position:fixed;inset:0;background:rgba(9,13,22,.56);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:9990;padding:16px}.ss-bd.open{display:flex}.ss-box{width:100%;max-width:460px;max-height:86vh;overflow-y:auto;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.12);border-radius:20px;padding:18px;box-shadow:0 22px 60px rgba(0,0,0,.28)}.ss-tabs{display:flex;gap:6px;margin:12px 0}.ss-tab{flex:1;padding:8px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:700;font-size:12px;cursor:pointer}.ss-tab.on{background:#0f172a;color:#fff;border-color:#0f172a}.ss-in{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;box-sizing:border-box;margin-bottom:8px;background:#fff;color:#0f172a}.ss-card{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin-bottom:8px;background:#f8fafc}.ss-row{display:flex;gap:8px;margin-top:6px}.ss-row input{flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:9px;font-size:12px}`;
+    st.textContent = `
+      .top-nav{flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .top-nav::-webkit-scrollbar{display:none}
+      .nav-links{flex-wrap:nowrap!important;gap:6px!important;flex-shrink:0}
+      .ss-bd{position:fixed;inset:0;background:rgba(9,13,22,.56);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:9990;padding:16px}
+      .ss-bd.open{display:flex}
+      .ss-box{width:100%;max-width:460px;max-height:86vh;overflow-y:auto;background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.12);border-radius:20px;padding:18px;box-shadow:0 22px 60px rgba(0,0,0,.28)}
+      .ss-tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:nowrap;overflow-x:auto}
+      .ss-tab{flex:1;white-space:nowrap;padding:8px 10px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:700;font-size:12px;cursor:pointer;color:#0f172a}
+      .ss-tab.on{background:#0f172a;color:#fff;border-color:#0f172a}
+      .ss-in{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;box-sizing:border-box;margin-bottom:8px;background:#fff;color:#0f172a}
+      .ss-scroll{max-height:175px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px;padding:6px;background:#f8fafc;margin-bottom:10px;scroll-behavior:smooth}
+      .ss-opt{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;color:#0f172a;margin-bottom:3px;transition:background .15s}
+      .ss-opt:hover{background:#e2e8f0}
+      .ss-opt.on{background:#0f172a;color:#fff}
+      .ss-card{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin-bottom:8px;background:#f8fafc}
+      .ss-row{display:flex;gap:8px;margin-top:6px;align-items:center}
+      .ss-row input{flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:9px;font-size:12px}
+      .ss-acc-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#f1f5f9;border:1px solid #e2e8f0;margin-bottom:10px}
+    `;
     document.head.appendChild(st);
 
-    // 1. Separate Login Modal
-    const login = document.createElement("div"); login.id = "ssLoginModal"; login.className = "ss-bd";
-    login.innerHTML = `<div class="ss-box"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:16px;">Account &amp; Login</h3><button type="button" id="ssCloseL" class="btn btn-light" style="padding:4px 10px;">&#10005;</button></div><div id="ssLoginBody" style="margin-top:12px;"></div></div>`;
-    document.body.appendChild(login);
-    login.querySelector("#ssCloseL").onclick = () => login.classList.remove("open");
-
-    // 2. Separate Settings Modal (3 Tabs: BYOK dropdown, SEO Connectors, Platform Connectors)
     const set = document.createElement("div"); set.id = "ssSetModal"; set.className = "ss-bd";
-    set.innerHTML = `<div class="ss-box"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;font-size:16px;">Settings &amp; Connectors</h3><button type="button" id="ssCloseS" class="btn btn-light" style="padding:4px 10px;">&#10005;</button></div><div class="ss-tabs"><button class="ss-tab on" data-t="byok">1. BYOK (11)</button><button class="ss-tab" data-t="seo">2. SEO</button><button class="ss-tab" data-t="plat">3. Platforms</button></div><div id="ssT_byok"></div><div id="ssT_seo" style="display:none;"></div><div id="ssT_plat" style="display:none;"></div></div>`;
+    set.innerHTML = `<div class="ss-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:16px;">Settings</h3>
+        <button type="button" id="ssCloseS" class="btn btn-light" style="padding:4px 10px;">&#10005;</button>
+      </div>
+      <div class="ss-tabs">
+        <button class="ss-tab on" data-t="acc">Account</button>
+        <button class="ss-tab" data-t="byok">BYOK (11)</button>
+        <button class="ss-tab" data-t="seo">SEO</button>
+        <button class="ss-tab" data-t="plat">Platforms</button>
+      </div>
+      <div id="ssT_acc"></div>
+      <div id="ssT_byok" style="display:none;"></div>
+      <div id="ssT_seo" style="display:none;"></div>
+      <div id="ssT_plat" style="display:none;"></div>
+    </div>`;
     document.body.appendChild(set);
     set.querySelector("#ssCloseS").onclick = () => set.classList.remove("open");
-    set.querySelectorAll("[data-t]").forEach(t => t.onclick = () => {
-      set.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x === t));
-      ["byok", "seo", "plat"].forEach(k => document.getElementById("ssT_" + k).style.display = t.dataset.t === k ? "block" : "none");
+    set.querySelectorAll("[data-t]").forEach(t => t.onclick = () => this.openTab(t.dataset.t));
+
+    // Add quick Settings & Login triggers cleanly into nav and mobile drawer
+    document.querySelectorAll(".nav-links, .mobile-drawer").forEach(nav => {
+      if (!nav.querySelector(".ss-nav-acc")) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "mini-nav-btn ss-nav-acc";
+        b.onclick = () => { this.syncUI(); this.openTab("acc"); set.classList.add("open"); };
+        nav.appendChild(b);
+      }
     });
 
-    // Inject separate Login button next to Settings button in top-nav
-    const nav = document.querySelector(".nav-links");
-    if (nav && !document.getElementById("ssNavLogin")) {
-      const lb = document.createElement("button"); lb.id = "ssNavLogin"; lb.type = "button"; lb.className = "mini-nav-btn";
-      lb.onclick = () => { this.syncUI(); login.classList.add("open"); };
-      nav.appendChild(lb);
-    }
+    // Replace every old BYOK button across all pages (including index.html)
     document.querySelectorAll("[data-open-byok]").forEach(b => b.addEventListener("click", e => {
       e.preventDefault(); e.stopImmediatePropagation();
       const old = document.getElementById("byokModal"); if (old) old.classList.remove("open");
-      this.buildSettingsTabs(); set.classList.add("open");
+      this.buildTabs(); this.openTab("byok"); set.classList.add("open");
     }, true));
 
-    this.buildSettingsTabs(); this.syncUI();
+    this.buildTabs(); this.syncUI();
   },
 
-  buildSettingsTabs() {
+  openTab(k) {
+    const set = document.getElementById("ssSetModal"); if (!set) return;
+    set.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", x.dataset.t === k));
+    ["acc", "byok", "seo", "plat"].forEach(id => {
+      const el = document.getElementById("ssT_" + id); if (el) el.style.display = id === k ? "block" : "none";
+    });
+  },
+
+  buildTabs() {
     const keys = this.getKeys();
     const b = document.getElementById("ssT_byok");
     if (b && !b.dataset.ok) {
       b.dataset.ok = "1";
-      const opts = this.aiProviders.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-      b.innerHTML = `<label style="font-size:12px;font-weight:700;display:block;margin-bottom:5px;">Select AI Provider (11 Options)</label><select id="ssAiSel" class="ss-in">${opts}</select><input id="ssAiKey" type="password" class="ss-in" placeholder="${this.aiProviders[0].ph}" /><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span id="ssAiSt" style="font-size:12px;color:#64748b;">Not connected</span><button id="ssAiSave" type="button" class="btn btn-dark" style="padding:7px 14px;font-size:12px;">Test &amp; Save</button></div>`;
-      const sel = b.querySelector("#ssAiSel"), inp = b.querySelector("#ssAiKey"), st = b.querySelector("#ssAiSt");
-      const syncSel = () => {
-        const p = this.aiProviders.find(x => x.id === sel.value), v = this.getKeys()[p.id] || "";
-        inp.placeholder = p.ph; inp.value = v; st.textContent = v ? "Saved" : "Not connected"; st.style.color = v ? "#059669" : "#64748b";
+      b.innerHTML = `<div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#475569;">Select AI Provider (scroll list)</div>
+        <div id="ssAiList" class="ss-scroll"></div>
+        <input id="ssAiKey" type="password" class="ss-in" placeholder="Paste API key..." />
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span id="ssAiSt" style="font-size:12px;color:#64748b;">Not connected</span>
+          <button id="ssAiSave" type="button" class="btn btn-dark" style="padding:7px 14px;font-size:12px;">Test &amp; Save</button>
+        </div>`;
+      const list = b.querySelector("#ssAiList"), inp = b.querySelector("#ssAiKey"), st = b.querySelector("#ssAiSt");
+      const drawList = () => {
+        const curKeys = this.getKeys();
+        list.innerHTML = this.aiProviders.map(p => {
+          const on = p.id === this.selectedAi, saved = !!curKeys[p.id];
+          return `<div class="ss-opt ${on ? "on" : ""}" data-pid="${p.id}"><span>${p.name}</span><span style="font-size:11px;color:${saved ? "#10b981" : (on ? "#cbd5e1" : "#64748b")}">${saved ? "● Saved" : "○"}</span></div>`;
+        }).join("");
+        list.querySelectorAll("[data-pid]").forEach(el => el.onclick = () => { this.selectedAi = el.dataset.pid; syncSel(); drawList(); });
       };
-      sel.onchange = syncSel; syncSel();
+      const syncSel = () => {
+        const p = this.aiProviders.find(x => x.id === this.selectedAi), v = this.getKeys()[p.id] || "";
+        inp.placeholder = `${p.name}: ${p.ph}`; inp.value = v;
+        st.textContent = v ? "Saved" : "Not connected"; st.style.color = v ? "#059669" : "#64748b";
+      };
+      drawList(); syncSel();
       b.querySelector("#ssAiSave").onclick = async () => {
-        st.textContent = "Testing..."; const r = await this.testKey(sel.value, inp.value.trim());
-        if (r.ok && inp.value.trim()) this.saveKey(sel.value, inp.value.trim());
-        st.textContent = r.ok ? "Connected" : "Failed"; st.style.color = r.ok ? "#059669" : "#dc2626"; this.toast(r.msg, r.ok ? "ok" : "err");
+        st.textContent = "Testing..."; const r = await this.testKey(this.selectedAi, inp.value.trim());
+        if (r.ok && inp.value.trim()) this.saveKey(this.selectedAi, inp.value.trim());
+        st.textContent = r.ok ? "Connected" : "Failed"; st.style.color = r.ok ? "#059669" : "#dc2626";
+        drawList(); this.toast(r.msg, r.ok ? "ok" : "err");
       };
     }
+
     const renderList = (elId, arr) => {
       const el = document.getElementById(elId); if (!el || el.dataset.ok) return; el.dataset.ok = "1";
       el.innerHTML = arr.map(c => `<div class="ss-card"><div style="display:flex;justify-content:space-between;font-size:12.5px;"><strong>${c.name}</strong><span id="ssS_${c.id}" style="color:${keys[c.id] ? "#059669" : "#64748b"}">${keys[c.id] ? "Saved" : "Not connected"}</span></div><div class="ss-row"><input id="ssI_${c.id}" type="password" value="${keys[c.id] || ""}" placeholder="${c.ph}" /><button type="button" data-cid="${c.id}" class="btn btn-dark" style="padding:6px 11px;font-size:12px;">Save</button></div></div>`).join("");
@@ -181,12 +234,16 @@ window.SequenceSkyAuth = {
   },
 
   syncUI() {
-    const lb = document.getElementById("ssNavLogin");
-    if (lb) lb.innerHTML = `<span class="mini-orb"></span>${this.isSignedIn() ? "Account" : "Login"}`;
-    document.querySelectorAll("[data-open-byok]").forEach(b => { if (b.closest(".top-nav") || b.closest(".mobile-drawer")) b.innerHTML = `<span class="mini-orb"></span>Settings`; });
-    const body = document.getElementById("ssLoginBody"); if (!body) return;
-    if (this.isSignedIn()) {
-      body.innerHTML = `<div class="ss-card"><div style="font-size:13px;"><strong>Signed in:</strong> ${this.getUserEmail()}</div><button type="button" id="ssOutB" class="btn btn-light" style="margin-top:10px;width:100%;">Sign Out</button></div>`;
+    const email = this.getUserEmail(), signed = this.isSignedIn();
+    document.querySelectorAll(".ss-nav-acc").forEach(b => {
+      b.innerHTML = `<span class="mini-orb"></span>${signed ? email.split("@")[0] + " · Logout" : "Login"}`;
+    });
+    document.querySelectorAll("[data-open-byok]").forEach(b => {
+      if (b.closest(".top-nav") || b.closest(".mobile-drawer")) b.innerHTML = `<span class="mini-orb"></span>Settings`;
+    });
+    const body = document.getElementById("ssT_acc"); if (!body) return;
+    if (signed) {
+      body.innerHTML = `<div class="ss-acc-bar"><span style="font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${email}</span><button type="button" id="ssOutB" class="btn btn-light" style="padding:6px 12px;font-size:12px;flex-shrink:0;">Logout</button></div><p style="font-size:12px;color:#64748b;margin:0;">Your session is active. Use the tabs above to manage BYOK AI keys, SEO APIs, and Platform connectors.</p>`;
       body.querySelector("#ssOutB").onclick = () => this.signOut();
     } else {
       body.innerHTML = `<input id="ssEm" type="email" class="ss-in" placeholder="you@example.com" /><input id="ssPw" type="password" class="ss-in" placeholder="Password (min 6 chars)" /><div style="display:flex;gap:8px;"><button id="ssInB" type="button" class="btn btn-emerald" style="flex:1;">Sign In</button><button id="ssUpB" type="button" class="btn btn-violet" style="flex:1;">Create Account</button></div><div id="ssLM" style="font-size:12px;margin-top:8px;color:#475569;"></div>`;
