@@ -1,3 +1,6 @@
+// SequenceSky SEO — Safe App Interactions (Replaces app.js)
+// Preserves all animations, menus, and modals while keeping BYOK keys out of permanent storage.
+
 (function () {
   // Fast Intro (auto-closes smoothly, instant on button tap)
   const intro = document.getElementById("introOverlay");
@@ -58,17 +61,40 @@
     });
   }
 
-  // BYOK Modal
+  // Clear any old permanent plaintext key if present
+  try {
+    localStorage.removeItem("sequencesky_byok");
+  } catch {
+    // Ignore storage access errors
+  }
+
+  // BYOK Modal (uses sessionStorage so keys clear when the tab closes)
   const modal = document.getElementById("byokModal");
-  document.querySelectorAll("[data-open-byok]").forEach((b) => b.addEventListener("click", () => modal && modal.classList.add("open")));
-  document.querySelectorAll("[data-close-byok]").forEach((b) => b.addEventListener("click", () => modal && modal.classList.remove("open")));
+  document.querySelectorAll("[data-open-byok]").forEach((b) =>
+    b.addEventListener("click", () => modal && modal.classList.add("open"))
+  );
+  document.querySelectorAll("[data-close-byok]").forEach((b) =>
+    b.addEventListener("click", () => modal && modal.classList.remove("open"))
+  );
+
   const saveBtn = document.getElementById("saveByokBtn");
   if (saveBtn) {
     saveBtn.addEventListener("click", () => {
-      const k = document.getElementById("byokKeyInput").value.trim();
-      const p = document.getElementById("byokProvider").value;
-      if (k) localStorage.setItem("sequencesky_byok", JSON.stringify({ provider: p, key: k }));
-      document.getElementById("byokStatus").textContent = k ? `Saved locally (${p})` : "Free One-Click Mode active";
+      const k = (document.getElementById("byokKeyInput")?.value || "").trim();
+      const p = document.getElementById("byokProvider")?.value || "Gemini";
+      const statusEl = document.getElementById("byokStatus");
+      try {
+        if (k) {
+          sessionStorage.setItem("sequencesky_byok_session", JSON.stringify({ provider: p, key: k }));
+        } else {
+          sessionStorage.removeItem("sequencesky_byok_session");
+        }
+      } catch {
+        // Ignore storage errors
+      }
+      if (statusEl) {
+        statusEl.textContent = k ? `Saved for this session (${p})` : "Free One-Click Mode active";
+      }
       setTimeout(() => modal && modal.classList.remove("open"), 550);
     });
   }
